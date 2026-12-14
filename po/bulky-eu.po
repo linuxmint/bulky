@@ -8,14 +8,14 @@ msgstr ""
 "Project-Id-Version: linuxmint\n"
 "Report-Msgid-Bugs-To: FULL NAME <EMAIL@ADDRESS>\n"
 "POT-Creation-Date: 2026-11-11 14:43+0000\n"
-"PO-Revision-Date: 2025-07-27 13:20+0000\n"
-"Last-Translator: Asier Iturralde Sarasola <Unknown>\n"
+"PO-Revision-Date: 2026-11-28 15:16+0000\n"
+"Last-Translator: Alexander Gabilondo <alexgabi@disroot.org>\n"
 "Language-Team: Basque <eu@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Launchpad-Export-Date: 2026-11-24 12:01+0000\n"
-"X-Generator: Launchpad (build 012091084314157d19ae714f55ef4c582ff0feb5)\n"
+"X-Launchpad-Export-Date: 2026-12-14 12:49+0000\n"
+"X-Generator: Launchpad (build f0ec40ff678377d166ab3b4f3cbe1631738a6d91)\n"
 
 #: usr/lib/bulky/bulky.py:46
 msgid "Cancel"
@@ -60,7 +60,7 @@ msgstr "Gehitu fitxategiak"
 #: usr/lib/bulky/bulky.py:563
 #, python-format
 msgid "Unable to rename '%s': File name too long"
-msgstr "Ezin da '%s' berrizendatu: Fitxategi-izen luzeegia"
+msgstr "Ezin izan da '%s' berrizendatu. Fitxategi-izen luzeegia"
 
 #: usr/lib/bulky/bulky.py:566
 #, python-format
@@ -68,21 +68,21 @@ msgid ""
 "Unable to rename '%s': Remote operation failed. This may be due to "
 "insufficient permissions or a server error."
 msgstr ""
-"Ezin da '%s' berrizendatu: Urruneko eragiketak huts egin du. Baimenak falta "
-"dituelako edo zerbitzariko errore batengatik izan daiteke."
+"Ezin izan da '%s' berrizendatu: Urruneko eragiketak huts egin du. Baimenak "
+"falta dituelako edo zerbitzariko errore batengatik izan daiteke."
 
 #: usr/lib/bulky/bulky.py:570
 #, python-format
 msgid "Unable to rename '%s': %s"
-msgstr "Ezin da '%s' berrizendatu: %s"
+msgstr "Ezin izan da '%s' berrizendatu: %s"
 
 #: usr/lib/bulky/bulky.py:609
 msgid "Renaming files..."
-msgstr ""
+msgstr "Fitxategiak berrizendatzen..."
 
 #: usr/lib/bulky/bulky.py:731
 msgid "Loading files..."
-msgstr ""
+msgstr "Fitxategiak kargatzen..."
 
 #: usr/lib/bulky/bulky.py:737 generate_desktop_files:25
 msgid "File Renamer"
@@ -94,12 +94,12 @@ msgstr "Aldatu fitxategi eta direktorioen izenak"
 
 #: usr/lib/bulky/bulky.py:824
 msgid "Updating the preview..."
-msgstr ""
+msgstr "Aurrebista freskatzen..."
 
 #: usr/lib/bulky/bulky.py:865
 #, python-format
 msgid "Name collision on '%s'."
-msgstr "Izen gatazka: '%s'."
+msgstr "Hemen izen-gatazka:  '%s'."
 
 #: usr/lib/bulky/bulky.py:867 usr/lib/bulky/bulky.py:869
 #, python-format
@@ -156,7 +156,7 @@ msgstr "Ordeztu:"
 
 #: usr/share/bulky/bulky.ui.h:14
 msgid "Use %n, %0n, %00n, etc. to enumerate."
-msgstr "Erabili %n, %0n, %00n, eta abar zerrendatzeko."
+msgstr "Erabili %n, %0n, %00n eta abar zerrendatzeko."
 
 #: usr/share/bulky/bulky.ui.h:15
 msgid "Regular expression"
