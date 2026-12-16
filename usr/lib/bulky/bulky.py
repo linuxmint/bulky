@@ -925,10 +925,10 @@ class MainWindow():
                     pattern = pattern.replace(re.escape("~~~REGQUES~~~"), ".")
                     if case:
                         reg = re.compile(pattern)
-                        return reg.sub(replace, string)
+                        return reg.sub(lambda match: replace, string)
                     else:
                         reg = re.compile(pattern, re.IGNORECASE)
-                        return reg.sub(replace, string)
+                        return reg.sub(lambda match: replace, string)
             except re.error:
                 return string
 
