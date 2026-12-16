@@ -886,7 +886,7 @@ class MainWindow():
         if error:
             self.infobar.show()
             self.error_label.set_text(error)
-        self.rename_button.set_sensitive(any_changes)
+        self.rename_button.set_sensitive(any_changes and not error)
         self.set_busy(False)
 
         if self.preview_again:
