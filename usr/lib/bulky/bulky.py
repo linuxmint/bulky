@@ -147,6 +147,18 @@ class FileObject():
 
         return True
 
+    def update_parent(self, moved_dirs):
+        # Directories are renamed from the deepest one up. Follow those
+        # moves in the same order, including for files we need to retry.
+        parent = self.gfile.get_parent()
+        while parent is not None:
+            destination = moved_dirs.get(parent.get_uri())
+            if destination is not None:
+                relative_path = parent.get_relative_path(self.gfile)
+                self.gfile = destination.resolve_relative_path(relative_path)
+                self.uri = self.gfile.get_uri()
+            parent = parent.get_parent()
+
     def get_pending_uri(self, new_name):
         parent = self.gfile.get_parent()
         return parent.get_child(new_name).get_uri()
@@ -554,7 +566,7 @@ class MainWindow():
     def on_close_button(self, widget):
         self.application.quit()
 
-    def report_os_error(self, file_obj, new_path, error):
+    def report_os_error(self, file_obj, error, other_failures):
         message = ""
         # Gio's error prints the too-long filename as part of its
         # error message, which looks really bad. Maybe we'll need
@@ -569,6 +581,12 @@ class MainWindow():
         else:
             message = _("Unable to rename '%s': %s") \
                 % (file_obj.get_path_or_uri_for_display(), error.message)
+
+        if other_failures:
+            message += "\n" + gettext.ngettext(
+                "%d other file could not be renamed.",
+                "%d other files could not be renamed.",
+                other_failures) % other_failures
 
         self.error_label.set_text(message)
         self.infobar.show()
@@ -596,14 +614,10 @@ class MainWindow():
                 print(e)
 
         rename_list = self.sort_list_by_depth(rename_list)
-        rename_list = [tup for tup in rename_list if tup[2] != tup[3]]
-
-        # for i in rename_list:
-        #     print(i[0].gfile.get_uri())
-
         self.rename_button.set_sensitive(False)
 
-        if rename_list:
+        if any(name != new_name for _, _, name, new_name in rename_list):
+            self.infobar.hide()
             self.unsort_model()
             # Renaming a few files is instant, only show it if it takes a while
             self.set_busy(True, _("Renaming files..."), 150)
@@ -612,30 +626,47 @@ class MainWindow():
     @xt.run_async
     def rename_files_thread(self, rename_list):
         renamed = []
-        error = None
+        moved_dirs = {}
+        first_error = None
+        other_failures = 0
 
         try:
             for iter, file_obj, name, new_name in rename_list:
+                if name == new_name:
+                    continue
                 old_uri = file_obj.uri
-                # print("Renaming %s --> %s" % (file_obj.get_path_or_uri_for_display(), new_name))
+                is_dir = file_obj.is_a_dir()
                 try:
                     file_obj.rename(new_name)
                 except GLib.Error as e:
-                    error = (file_obj, new_name, e)
-                    break
-                renamed.append((iter, old_uri, file_obj.uri, new_name))
+                    # Keep the infobar short even for a large batch.
+                    if first_error is None:
+                        first_error = (file_obj, e)
+                    else:
+                        other_failures += 1
+                    continue
+                renamed.append((iter, new_name))
+                if is_dir:
+                    moved_dirs[old_uri] = file_obj.gfile
+
+            if moved_dirs:
+                for _, file_obj, _, _ in rename_list:
+                    file_obj.update_parent(moved_dirs)
         finally:
-            self.on_rename_finished(renamed, error)
+            uris = {file_obj.uri for _, file_obj, _, _ in rename_list}
+            self.on_rename_finished(renamed, uris, first_error, other_failures)
 
     @xt.run_idle
-    def on_rename_finished(self, renamed, error):
-        for iter, old_uri, new_uri, new_name in renamed:
-            self.uris.remove(old_uri)
-            self.uris.add(new_uri)
+    def on_rename_finished(self, renamed, uris, first_error, other_failures):
+        self.uris = uris
+        for iter, new_name in renamed:
             self.model.set_value(iter, COL_NAME, new_name)
 
-        if error:
-            self.report_os_error(*error)
+        if first_error:
+            self.report_os_error(*first_error, other_failures)
+            # Rows that succeeded now have identical current and proposed
+            # names, so another click will only retry failed renames.
+            self.rename_button.set_sensitive(True)
 
         self.sort_model()
         self.set_busy(False)
