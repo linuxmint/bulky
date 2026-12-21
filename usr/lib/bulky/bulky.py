@@ -794,9 +794,13 @@ class MainWindow():
 
     def on_widget_change(self, widget):
         if self.replace_regex_check.get_active():
-            self.find_entry.set_placeholder_text("Enter a regular expression; example: .+")
+            self.find_entry.set_placeholder_text(_("Enter a regular expression; example: .+"))
+            self.replace_entry.set_placeholder_text(_("Use \\1, \\2, etc. for groups and %n, %0n, etc. to enumerate."))
+            self.replace_entry.set_tooltip_text(_("Use \\1, \\2, etc. to insert a group, or \\g<1> when a digit follows it. Use %n, %0n, %00n, %000n, etc. to enumerate."))
         else:
-            self.find_entry.set_placeholder_text("Enter a search string; wildcards ? and * are supported.")
+            self.find_entry.set_placeholder_text(_("Enter a search string; wildcards ? and * are supported."))
+            self.replace_entry.set_placeholder_text(_("Use %n, %0n, %00n, etc. to enumerate."))
+            self.replace_entry.set_tooltip_text(_("Use %n, %0n, %00n, %000n, etc. to enumerate."))
         self.preview_changes()
 
     def preview_changes(self):
